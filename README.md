@@ -18,16 +18,17 @@ cd DroneGoLerobot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python servo_manager_v03.py
+python servo_manager_v04.py
 ```
 
-Ouvrir http://127.0.0.1:8080. Choisir le bras et le port USB approprié, puis connecter en lecture seule. La v0.3 interdit les commandes motorisées du Leader et ne réalise aucune écriture EEPROM ni centrage automatique.
+Ouvrir http://127.0.0.1:8080. Choisir le bras et le port USB approprié, puis connecter en lecture seule. La v0.4, comme la v0.3, interdit les commandes motorisées du Leader et ne réalise aucune écriture EEPROM ni centrage automatique.
 
-Simulation (sans matériel) : `python servo_manager_v03.py --demo`.
-Autotests : `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
+Simulation (sans matériel) : `python servo_manager_v04.py --demo`.
+Autotests : `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
 
 ## Fichiers
 
+- `servo_manager_v04.py` : postures observées, pilotage normalisé par petits pas, repos global, séquences interpolées supervisées et CSV. Testé en simulation, essai matériel à venir. [Guide v0.4](docs/servo-manager-v04.md).
 - `servo_manager_v03.py` : calibration, incréments, positions MIN/MAX/REPOS, inversion du sens des incréments, sauvegarde JSON et contrôle des limites côté serveur.
 - `servo_manager.py` : v0.2, outil d'adressage et de centrage individuel avant assemblage. Ne pas utiliser le centrage motorisé sur un bras assemblé ou désaccouplé.
 - `archive/` : scripts historiques de scan, adressage et monitorage, reconstitués d'après les scripts utilisés dans la session ; non comparés octet à octet aux fichiers du Mac. La v0.1 ne gère pas la disparition du port USB.
@@ -40,7 +41,7 @@ La v0.3 lie la calibration au port USB du Follower. Sur la machine qui pilote le
 
 ## Sécurité
 
-Fixer la base, soutenir le bras avant une libération du couple, garder le volume de travail dégagé et prévoir une coupure physique de la puissance. Vérifier la tension sur l'étiquette de chaque servo ; Follower testé à 12 V. Débrancher la puissance avant de modifier les câbles. Les limites logicielles individuelles ne détectent pas les collisions entre axes ; elles ne constituent pas un arrêt de sécurité. Les versions actuelles ne réalisent pas de téléopération, d'interpolation multi-axes ou de limitation active d'effort. Le bouton COUPLE OFF dépend de la communication et peut entraîner une chute du bras. Quitter le logiciel ne coupe pas automatiquement le couple.
+Fixer la base, soutenir le bras avant une libération du couple, garder le volume de travail dégagé et prévoir une coupure physique de la puissance. Vérifier la tension sur l'étiquette de chaque servo ; Follower testé à 12 V. Débrancher la puissance avant de modifier les câbles. Les limites logicielles individuelles ne détectent pas les collisions entre axes ; elles ne constituent pas un arrêt de sécurité. La v0.4 propose une interpolation articulaire supervisée, sans contrôle anticollision, synchronisation matérielle ni limitation active d’effort. La téléopération reste à développer. Le bouton COUPLE OFF dépend de la communication et peut entraîner une chute du bras. Quitter le logiciel ne coupe pas automatiquement le couple.
 
 ## Sources
 
@@ -53,7 +54,7 @@ Fixer la base, soutenir le bras avant une libération du couple, garder le volum
 ## Suite
 
 1. Valider une posture globale de repos sans collision.
-2. V0.4 : mémorisation de postures, exécution progressive et trajectoires, télémétrie.
+2. Valider physiquement v0.4 : postures, exécution progressive et télémétrie.
 3. Désaccoupler L2–L6 et assembler/calibrer le Leader.
 4. Téléopération Leader/Follower, puis enregistrement et reproduction.
 5. Intégration de vision et apprentissage par imitation.

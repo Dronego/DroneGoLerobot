@@ -6,3 +6,8 @@ __pycache__/
 follower_calibration.json
 follower_calibration_demo.json
 .cal-*
+follower_program.json
+follower_program_demo.json
+follower_program.csv
+follower_program_demo.csv
+.program-*
