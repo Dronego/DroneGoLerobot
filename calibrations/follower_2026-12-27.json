@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "arm": "Follower",
+  "port": "REMPLACER_PAR_PORT_USB_FOLLOWER",
+  "joints": {
+    "1": {
+      "min": 772,
+      "max": 3067,
+      "rest": 1942,
+      "reverse": false,
+      "validated": true
+    },
+    "2": {
+      "min": 2023,
+      "max": 4088,
+      "rest": 2176,
+      "reverse": false,
+      "validated": true
+    },
+    "3": {
+      "min": 176,
+      "max": 2064,
+      "rest": 2034,
+      "reverse": false,
+      "validated": true
+    },
+    "4": {
+      "min": 990,
+      "max": 3271,
+      "rest": 2867,
+      "reverse": false,
+      "validated": true
+    },
+    "5": {
+      "min": 95,
+      "max": 3194,
+      "rest": 2187,
+      "reverse": false,
+      "validated": true
+    },
+    "6": {
+      "min": 1875,
+      "max": 3059,
+      "rest": 1986,
+      "reverse": false,
+      "validated": true
+    }
+  },
+  "updated": "2026-12-27T18:17:26+03:00"
+}
