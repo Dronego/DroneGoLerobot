@@ -11,3 +11,6 @@ follower_program_demo.json
 follower_program.csv
 follower_program_demo.csv
 .program-*
+leader_calibration.json
+leader_calibration_demo.json
+.leader-*

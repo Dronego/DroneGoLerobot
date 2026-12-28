@@ -10,6 +10,12 @@ Plateforme expérimentale de robotique DroneGo : télémanipulation, enregistrem
 - Servo Manager v0.2 et v0.3 testés sur le matériel. Pas encore de posture globale validée ni de trajectoire multi-axes.
 - Matériel testé depuis un MacBook Air, macOS, Python 3.9.6 et PySerial 3.5. Pas besoin de VS Code ni de LeRobot pour cette étape.
 
+## Mise à jour du 28 décembre 2026
+
+- L’assemblage du bras Leader est terminé selon l’opérateur.
+- La v0.4 semble fonctionner sur le matériel ; validation détaillée des séquences encore à documenter.
+- La v0.5 introduit la calibration passive du Leader ; essai matériel à réaliser.
+
 ## Installation et lancement
 
 ```bash
@@ -18,16 +24,17 @@ cd DroneGoLerobot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python servo_manager_v04.py
+python servo_manager_v05.py
 ```
 
-Ouvrir http://127.0.0.1:8080. Choisir le bras et le port USB approprié, puis connecter en lecture seule. La v0.4, comme la v0.3, interdit les commandes motorisées du Leader et ne réalise aucune écriture EEPROM ni centrage automatique.
+Ouvrir http://127.0.0.1:8080. Choisir le bras et le port USB approprié, puis connecter en lecture seule. La v0.5 interdit toute écriture série en mode Leader, prend en charge sa calibration passive et ne réalise aucune écriture EEPROM ni centrage automatique.
 
-Simulation (sans matériel) : `python servo_manager_v04.py --demo`.
-Autotests : `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
+Simulation (sans matériel) : `python servo_manager_v05.py --demo`.
+Autotests : `python servo_manager_v05.py --self-test`, `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
 
 ## Fichiers
 
+- `servo_manager_v05.py` : calibration passive du Leader, indicateur de centrage, capture des trois points et projection Follower avec sens configurable. Testé en simulation. [Guide v0.5](docs/servo-manager-v05.md).
 - `servo_manager_v04.py` : postures observées, pilotage normalisé par petits pas, repos global, séquences interpolées supervisées et CSV. Testé en simulation, essai matériel à venir. [Guide v0.4](docs/servo-manager-v04.md).
 - `servo_manager_v03.py` : calibration, incréments, positions MIN/MAX/REPOS, inversion du sens des incréments, sauvegarde JSON et contrôle des limites côté serveur.
 - `servo_manager.py` : v0.2, outil d'adressage et de centrage individuel avant assemblage. Ne pas utiliser le centrage motorisé sur un bras assemblé ou désaccouplé.
@@ -55,6 +62,6 @@ Fixer la base, soutenir le bras avant une libération du couple, garder le volum
 
 1. Valider une posture globale de repos sans collision.
 2. Valider physiquement v0.4 : postures, exécution progressive et télémétrie.
-3. Désaccoupler L2–L6 et assembler/calibrer le Leader.
+3. Calibrer les six articulations Leader et vérifier la projection v0.5 (assemblage terminé).
 4. Téléopération Leader/Follower, puis enregistrement et reproduction.
 5. Intégration de vision et apprentissage par imitation.
