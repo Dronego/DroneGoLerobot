@@ -19,6 +19,8 @@ Plateforme expérimentale de robotique DroneGo : télémanipulation, enregistrem
 
 - Premier essai v0.6 : identité des deux bus confirmée, F1 activé ; F2 refusé car position réelle 1963 sous le minimum calibré 2023. La v0.6.1 propose une récupération ciblée sur confirmation, validée en simulation uniquement.
 
+- Essai matériel v0.6.1 : F2 avance jusqu’à 1980 pour une consigne 1985, mais le seuil de 3 pas bloque le retour. La v0.6.2 accepte un écart statique de 6 pas avec progression vérifiée ; validée en simulation.
+
 ## Installation et lancement
 
 ```bash
@@ -27,16 +29,17 @@ cd DroneGoLerobot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python servo_manager_v061.py
+python servo_manager_v062.py
 ```
 
-Ouvrir http://127.0.0.1:8080. La v0.6.1 utilise deux ports distincts en observation initiale, exige un contrôle physique avant activation et permet le suivi progressif. Maintenance monobus : `python servo_manager_v061.py --maintenance`. Aucun centrage automatique ni écriture EEPROM.
+Ouvrir http://127.0.0.1:8080. La v0.6.2 utilise deux ports distincts en observation initiale, exige un contrôle physique avant activation et permet le suivi progressif. Maintenance monobus : `python servo_manager_v062.py --maintenance`. Aucun centrage automatique ni écriture EEPROM.
 
-Simulation (sans matériel) : `python servo_manager_v061.py --demo`.
-Autotests : `python servo_manager_v061.py --self-test`, `python servo_manager_v06.py --self-test`, `python servo_manager_v05.py --self-test`, `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
+Simulation (sans matériel) : `python servo_manager_v062.py --demo`.
+Autotests : `python servo_manager_v062.py --self-test`, `python servo_manager_v061.py --self-test`, `python servo_manager_v06.py --self-test`, `python servo_manager_v05.py --self-test`, `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
 
 ## Fichiers
 
+- `servo_manager_v062.py` : stabilisation de récupération tolérant un écart statique de 6 pas avec mouvement confirmé, télémétrie de consigne visible et diagnostics détaillés. [Guide v0.6.2](docs/servo-manager-v062.md).
 - `servo_manager_v061.py` : récupération ciblée d’un axe Follower légèrement hors plage, pas manuels de 10 au maximum, aucune modification de calibration. [Guide v0.6.1](docs/servo-manager-v061.md).
 - `servo_manager_v06.py` : double bus, contrôle physique, association avec sauvegarde, téléopération progressive et CSV. Testé en simulation. [Guide v0.6](docs/servo-manager-v06.md).
 - `servo_manager_v05.py` : calibration passive du Leader, indicateur de centrage, capture des trois points et projection Follower avec sens configurable. Testé en simulation. [Guide v0.5](docs/servo-manager-v05.md).
