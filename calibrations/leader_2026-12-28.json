@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "arm": "Leader",
+  "port": "REMPLACER_PAR_PORT_USB_LEADER",
+  "joints": {
+    "1": {
+      "min": 597,
+      "max": 3412,
+      "rest": 1979,
+      "reverse": false,
+      "validated": true
+    },
+    "2": {
+      "min": 1894,
+      "max": 4021,
+      "rest": 1982,
+      "reverse": false,
+      "validated": true
+    },
+    "3": {
+      "min": 897,
+      "max": 3100,
+      "rest": 3028,
+      "reverse": false,
+      "validated": true
+    },
+    "4": {
+      "min": 896,
+      "max": 3331,
+      "rest": 2715,
+      "reverse": false,
+      "validated": true
+    },
+    "5": {
+      "min": 1184,
+      "max": 3249,
+      "rest": 2238,
+      "reverse": false,
+      "validated": true
+    },
+    "6": {
+      "min": 1348,
+      "max": 2424,
+      "rest": 1440,
+      "reverse": false,
+      "validated": true
+    }
+  },
+  "mapping": "piecewise_raw_v1",
+  "updated": "2026-12-28T09:01:17+03:00"
+}

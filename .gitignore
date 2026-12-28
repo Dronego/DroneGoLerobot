@@ -14,3 +14,6 @@ follower_program_demo.csv
 leader_calibration.json
 leader_calibration_demo.json
 .leader-*
+leader_calibration*.backup-*.json
+teleop.csv
+teleop_demo.csv
