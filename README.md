@@ -17,6 +17,8 @@ Plateforme expérimentale de robotique DroneGo : télémanipulation, enregistrem
 - Les six axes Leader ont été calibrés et validés, JSON réel archivé ; tous les sens déclarés non inversés.
 - Les deux adaptateurs USB sont détectés sur le Mac. La v0.6 introduit le suivi double bus ; validation physique à réaliser.
 
+- Premier essai v0.6 : identité des deux bus confirmée, F1 activé ; F2 refusé car position réelle 1963 sous le minimum calibré 2023. La v0.6.1 propose une récupération ciblée sur confirmation, validée en simulation uniquement.
+
 ## Installation et lancement
 
 ```bash
@@ -25,16 +27,17 @@ cd DroneGoLerobot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python servo_manager_v06.py
+python servo_manager_v061.py
 ```
 
-Ouvrir http://127.0.0.1:8080. La v0.6 utilise deux ports distincts en observation initiale, exige un contrôle physique avant activation et permet le suivi progressif. Maintenance monobus : `python servo_manager_v06.py --maintenance`. Aucun centrage automatique ni écriture EEPROM.
+Ouvrir http://127.0.0.1:8080. La v0.6.1 utilise deux ports distincts en observation initiale, exige un contrôle physique avant activation et permet le suivi progressif. Maintenance monobus : `python servo_manager_v061.py --maintenance`. Aucun centrage automatique ni écriture EEPROM.
 
-Simulation (sans matériel) : `python servo_manager_v06.py --demo`.
-Autotests : `python servo_manager_v06.py --self-test`, `python servo_manager_v05.py --self-test`, `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
+Simulation (sans matériel) : `python servo_manager_v061.py --demo`.
+Autotests : `python servo_manager_v061.py --self-test`, `python servo_manager_v06.py --self-test`, `python servo_manager_v05.py --self-test`, `python servo_manager_v04.py --self-test`, `python servo_manager_v03.py --self-test` et `python servo_manager.py --self-test`.
 
 ## Fichiers
 
+- `servo_manager_v061.py` : récupération ciblée d’un axe Follower légèrement hors plage, pas manuels de 10 au maximum, aucune modification de calibration. [Guide v0.6.1](docs/servo-manager-v061.md).
 - `servo_manager_v06.py` : double bus, contrôle physique, association avec sauvegarde, téléopération progressive et CSV. Testé en simulation. [Guide v0.6](docs/servo-manager-v06.md).
 - `servo_manager_v05.py` : calibration passive du Leader, indicateur de centrage, capture des trois points et projection Follower avec sens configurable. Testé en simulation. [Guide v0.5](docs/servo-manager-v05.md).
 - `servo_manager_v04.py` : postures observées, pilotage normalisé par petits pas, repos global, séquences interpolées supervisées et CSV. Testé en simulation, essai matériel à venir. [Guide v0.4](docs/servo-manager-v04.md).
